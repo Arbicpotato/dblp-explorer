@@ -26,6 +26,7 @@ export default function PaperDetail({ id }: { id: string }) {
         <div className="actions">
           <BoardButton item={{ key: `paper:${paper.publication_id}`, type: 'paper', id: paper.publication_id, title: paperTitle(paper.title), subtitle: source, recordType: paper.type, href: `/papers/${paper.publication_id}` }} />
           {paper.dblp_url && <a className="button" href={paper.dblp_url} target="_blank" rel="noopener noreferrer">Open in DBLP</a>}
+          {paper.dblp_url && <a className="button" href={`${paper.dblp_url}.html?view=bibtex`} target="_blank" rel="noopener noreferrer">BibTeX</a>}
           <a className="button" href={`https://scholar.google.com/scholar?q=${encodeURIComponent(paper.title)}`} target="_blank" rel="noopener noreferrer">Find in Google Scholar</a>
           <PrintButton />
         </div>
